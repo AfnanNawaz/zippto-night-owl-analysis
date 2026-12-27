@@ -1,0 +1,13 @@
+id,issue,rows_affected,fix,rows_before,rows_after
+1,Raw rows loaded,340249,Starting point: orders.csv as delivered,,
+2,"Timestamps stamped UTC (legacy_pos, trailing Z); app rows are IST",102224,Converted +5:30 to IST before any hour/day bucketing. Z <=> legacy_pos on 100% of rows; duplicates only line up as the same instant after conversion,,
+3,  UTC rows whose night/day label would flip if left unconverted,17710,Matters for the 00:00-04:00 window: these orders are mislabelled (and mis-costed on rider hour) without the fix,,
+4,City spellings (13 raw variants incl. case/whitespace/aliases) -> 4 cities,102359,"lower(trim()) mapping: Bangalore/BLR->Bengaluru, Bombay->Mumbai, Gurgaon->Gurugram, Hyd->Hyderabad",13,4
+5,Test orders (is_test / customer C_TEST_QA / T-prefixed ids),917,Removed,340249,339332
+6,Duplicate order rows (same order_id twice; differ in city spelling / timestamp format),3702,Kept one row per order_id (app/IST copy preferred),340249,336547
+7,  of which exact full-row duplicates (naive SELECT DISTINCT catches only these),1133,Not sufficient: 2/3 of duplicates differ in city spelling or timestamp format,,
+8,  duplicates that are test rows / refund rows (included in row 6),140,Informational: test duplicates + refund-row duplicates,,
+9,"Refund rows (order_id ends -R, negative GMV, status REFUNDED; stamped +6h after order)",10128,"Separated from orders, de-duplicated, linked to original order_id; band/day taken from the ORIGINAL order time",10128,10005
+10,  refund rows whose own timestamp is in a different night/day class than the original order (refund is stamped +6h),4303,Attributing a refund by its own timestamp would move night refunds into the day (and day refunds into the night window); we use the original order,,
+11,"Cancelled orders (non-test, de-duplicated)",8661,Excluded: delivered orders only,,
+12,FINAL cleaned delivered orders (all 16 weeks),316981,"orders_clean (one row per delivered, non-test, de-duplicated order)",340249,316981

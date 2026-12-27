@@ -1,0 +1,10 @@
+streamlit==1.69.0
+duckdb>=1.1
+pandas>=2.2
+numpy
+pyarrow
+scipy
+statsmodels
+plotly
+matplotlib
+markdown

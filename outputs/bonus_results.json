@@ -1,0 +1,35 @@
+{
+  "scenario_summary": {
+    "status_quo_cm": -631513.4295999996,
+    "fee_restored_all_cities_cm": -368028.9162872771,
+    "fee_restored_blr_mum_only_cm": 69344.45780484064,
+    "free_for_all_cm": -892395.040321373
+  },
+  "halo": {
+    "night_users": 8968,
+    "other_users": 33032,
+    "night_users_day_orders_pre_8wk": 3.4539473684210527,
+    "night_users_day_orders_post_8wk": 3.4391168599464765,
+    "other_users_day_orders_pre_8wk": 3.399128118188423,
+    "other_users_day_orders_post_8wk": 3.437303221118915,
+    "post_gap_ratio": 1.0005276342268608,
+    "pre_gap_ratio": 1.0161274445465285,
+    "diff_in_diff_day_orders": -0.0530056114050681,
+    "did_ci95": [
+      -0.1140692152676818,
+      0.008057992457545606
+    ],
+    "did_p_value": 0.08887594453800363
+  },
+  "forecast_backtest": {
+    "model_daily_mape": 3.305037043072682,
+    "naive_daily_mape": 3.9121208305246236,
+    "model_14d_total_error_pct": 0.9859045132292008,
+    "naive_14d_total_error_pct": 2.3786066150598173
+  },
+  "forecast_4wk_total": {
+    "forecast": 13900.4835,
+    "lo80": 13496.0,
+    "hi80": 14318.1
+  }
+}
